@@ -2,55 +2,89 @@
 <html lang="th">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050a14">
   <title>การบ้านของฉัน</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>การบ้านของฉัน</h1>
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="ghosts" id="ghosts" aria-hidden="true"></div>
+  <div class="scanline" aria-hidden="true"></div>
 
-    <input type="text" placeholder="พิมพ์การบ้าน">
-    <button>เพิ่ม</button>
-
-    <ul>
-      <li>ทำรายงานวิทยาศาสตร์</li>
-      <li>อ่านหนังสือภาษาไทย บทที่ 3</li>
-      <li>ทำโจทย์คณิตศาสตร์ หน้า 42</li>
-    </ul>
-  </main>
-
-  <div class="scenery">
-    <div class="sun"></div>
-    <div class="cloud cloud-1"></div>
-    <div class="cloud cloud-2"></div>
-    <div class="hill hill-left"></div>
-    <div class="hill hill-right"></div>
-    <div class="sea">
-      <div class="wave"></div>
+  <header class="navbar">
+    <div class="nav-inner">
+      <span class="nav-title">การบ้านของฉัน</span>
+      <span class="status"><i class="dot"></i>เชื่อมต่อแล้ว</span>
+      <button class="nav-action" type="button">แก้ไข</button>
     </div>
-    <div class="island">
-      <div class="mala-group">
-        <div class="person"><div class="head"></div><div class="body"></div></div>
-        <div class="person"><div class="head"></div><div class="body"></div></div>
-        <div class="pot"><div class="steam"></div></div>
-        <div class="person"><div class="head"></div><div class="body"></div></div>
-        <div class="person"><div class="head"></div><div class="body"></div></div>
+  </header>
+
+  <main class="app">
+    <p class="kicker">ระบบจัดการงาน // เวอร์ชัน 2.0</p>
+    <h1 class="large-title">การบ้านของฉัน</h1>
+
+    <div class="panel add-card">
+      <span class="prompt-mark" aria-hidden="true">&gt;_</span>
+      <input type="text" placeholder="ป้อนรายการการบ้านใหม่" aria-label="ชื่อการบ้าน">
+      <button class="add-button" type="button" aria-label="เพิ่ม">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+
+    <div class="section-bar">
+      <span class="section-header">รายการทั้งหมด</span>
+      <span class="section-rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="bulk-bar" id="bulkBar" hidden>
+      <label class="select-all"><input type="checkbox" id="selectAll"> เลือกทั้งหมด</label>
+      <div class="bulk-edit">
+        <input type="text" id="editInput" placeholder="พิมพ์ชื่อใหม่" aria-label="ชื่อใหม่สำหรับรายการที่เลือก">
+        <button class="bulk-button" id="editSelected" type="button">แก้ไขชื่อ</button>
+      </div>
+      <div class="bulk-actions">
+        <button class="bulk-button" id="markDone" type="button">ทำเสร็จ</button>
+        <button class="bulk-button" id="markUndone" type="button">ยังไม่เสร็จ</button>
+        <button class="bulk-button is-danger" id="deleteSelected" type="button">ลบที่เลือก</button>
       </div>
     </div>
-  </div>
 
-  <div class="hearts">
-    <span>♥</span>
-    <span>♥</span>
-    <span>♥</span>
-    <span>♥</span>
-    <span>♥</span>
-    <span>♥</span>
-    <span>♥</span>
-    <span>♥</span>
-    <span>♥</span>
-    <span>♥</span>
+    <div class="panel list-card">
+      <ul></ul>
+      <p class="empty-label" hidden>ไม่มีรายการการบ้าน</p>
+    </div>
+    <p class="section-footer" id="count"></p>
+  </main>
+
+  <div class="robot-dog" aria-hidden="true">
+    <svg viewBox="0 0 120 80">
+      <g class="dog-leg dog-leg-a">
+        <rect x="30" y="44" width="9" height="28" rx="4" />
+        <rect x="27" y="66" width="15" height="7" rx="3" />
+      </g>
+      <g class="dog-leg dog-leg-b">
+        <rect x="76" y="44" width="9" height="28" rx="4" />
+        <rect x="73" y="66" width="15" height="7" rx="3" />
+      </g>
+      <g class="dog-leg dog-leg-c">
+        <rect x="44" y="44" width="9" height="28" rx="4" />
+        <rect x="41" y="66" width="15" height="7" rx="3" />
+      </g>
+      <g class="dog-leg dog-leg-d">
+        <rect x="88" y="44" width="9" height="28" rx="4" />
+        <rect x="85" y="66" width="15" height="7" rx="3" />
+      </g>
+      <path class="dog-tail" d="M26 36 L10 24" />
+      <rect class="dog-body" x="24" y="28" width="76" height="26" rx="12" />
+      <rect class="dog-panel" x="36" y="34" width="42" height="12" rx="5" />
+      <rect class="dog-head" x="86" y="16" width="28" height="24" rx="9" />
+      <rect class="dog-snout" x="106" y="25" width="12" height="10" rx="4" />
+      <circle class="dog-eye" cx="103" cy="24" r="3.5" />
+      <path class="dog-antenna" d="M96 16 L96 8" />
+      <circle class="dog-eye" cx="96" cy="7" r="2.5" />
+    </svg>
   </div>
 
   <script src="script.js"></script>
