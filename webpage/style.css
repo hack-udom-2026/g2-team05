@@ -1,12 +1,12 @@
 :root {
-  --bg: #050a14;
-  --panel: rgba(10, 24, 42, 0.86);
-  --label: #e6f6ff;
-  --secondary: #67819e;
-  --accent: #00e5ff;
-  --accent-soft: rgba(0, 229, 255, 0.24);
-  --danger: #ff4d6d;
-  --line: rgba(0, 229, 255, 0.18);
+  --bg: #fdf9ef;
+  --panel: rgba(255, 253, 246, 0.92);
+  --label: #1c2c3d;
+  --secondary: #6e8092;
+  --accent: #007e9e;
+  --accent-soft: rgba(0, 126, 158, 0.22);
+  --danger: #d63050;
+  --line: rgba(0, 126, 158, 0.2);
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
@@ -34,10 +34,10 @@ body {
   inset: 0;
   z-index: -1;
   background-image:
-    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(0, 229, 255, 0.16), transparent 70%),
-    radial-gradient(ellipse 60% 45% at 90% 100%, rgba(47, 128, 255, 0.15), transparent 70%),
-    linear-gradient(rgba(0, 229, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 229, 255, 0.055) 1px, transparent 1px);
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(255, 196, 140, 0.25), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 90% 100%, rgba(0, 229, 255, 0.14), transparent 70%),
+    linear-gradient(rgba(0, 126, 158, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 126, 158, 0.07) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
   animation: gridDrift 24s linear infinite;
 }
@@ -57,14 +57,14 @@ body {
 .backdrop::before {
   top: 8%;
   left: -100px;
-  background: #00e5ff;
+  background: #ffd9a8;
   animation: floatA 14s ease-in-out infinite;
 }
 
 .backdrop::after {
   bottom: 4%;
   right: -100px;
-  background: #2f80ff;
+  background: #9fe6f5;
   animation: floatB 18s ease-in-out infinite;
 }
 
@@ -76,7 +76,7 @@ body {
   50% { transform: translate(-120px, -110px) scale(1.2); }
 }
 
-.ghosts {
+.ultrons {
   position: fixed;
   inset: 0;
   z-index: -1;
@@ -84,39 +84,45 @@ body {
   overflow: hidden;
 }
 
-.ghost {
+.ultron {
   position: absolute;
   width: var(--size, 40px);
-  color: var(--color, #e8fbff);
+  color: var(--color, #c8d6e5);
   opacity: var(--opacity, 0.75);
-  filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.45));
-  animation: ghostFloat var(--duration, 5s) ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 10px rgba(255, 45, 70, 0.45));
+  animation: ultronFloat var(--duration, 5s) ease-in-out infinite alternate;
 }
 
-.ghost svg {
+.ultron svg {
   display: block;
   width: 100%;
 }
 
-.ghost .ghost-body {
-  fill: currentColor;
-  opacity: 0.88;
-}
-
-.ghost .ghost-eye {
-  fill: #071426;
-}
-
-.ghost .ghost-mouth {
-  fill: none;
-  stroke: #071426;
+.ultron .ultron-head {
+  fill: #122334;
+  stroke: currentColor;
   stroke-width: 3;
-  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-@keyframes ghostFloat {
-  from { transform: translate(0, 0) rotate(-6deg); }
-  to { transform: translate(var(--drift, 20px), -28px) rotate(6deg); }
+.ultron .ultron-horn,
+.ultron .ultron-crest,
+.ultron .ultron-mouth {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ultron .ultron-eye {
+  fill: #ff2d46;
+  filter: drop-shadow(0 0 4px #ff2d46);
+}
+
+@keyframes ultronFloat {
+  from { transform: translate(0, 0) rotate(-4deg); }
+  to { transform: translate(var(--drift, 20px), -28px) rotate(4deg); }
 }
 
 .scanline {
@@ -152,7 +158,7 @@ body {
 }
 
 @keyframes titleGlow {
-  50% { text-shadow: 0 0 34px rgba(0, 229, 255, 0.55); }
+  50% { text-shadow: 0 0 34px rgba(0, 126, 158, 0.25); }
 }
 
 @keyframes checkPop {
@@ -175,7 +181,7 @@ input {
   position: sticky;
   top: 0;
   z-index: 10;
-  background-color: rgba(5, 10, 20, 0.78);
+  background-color: rgba(253, 249, 239, 0.82);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   border-bottom: 1px solid transparent;
@@ -205,7 +211,7 @@ input {
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--accent);
-  text-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
+  text-shadow: 0 0 12px rgba(0, 126, 158, 0.2);
   opacity: 0;
   transition: opacity 0.2s ease;
 }
@@ -270,8 +276,8 @@ input {
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
-  color: #f2fbff;
-  text-shadow: 0 0 26px rgba(0, 229, 255, 0.28);
+  color: var(--label);
+  text-shadow: 0 0 26px rgba(0, 126, 158, 0.12);
   animation: titleGlow 4s ease-in-out infinite;
 }
 
@@ -287,10 +293,10 @@ input {
 
 .panel {
   position: relative;
-  background: linear-gradient(180deg, var(--panel), rgba(6, 15, 28, 0.92));
+  background: linear-gradient(180deg, var(--panel), rgba(252, 247, 235, 0.96));
   border: 1px solid var(--accent-soft);
   border-radius: 22px;
-  box-shadow: inset 0 0 24px rgba(0, 229, 255, 0.04), 0 14px 38px rgba(0, 0, 0, 0.45), 0 0 22px rgba(0, 229, 255, 0.06);
+  box-shadow: inset 0 0 24px rgba(0, 126, 158, 0.03), 0 14px 38px rgba(60, 50, 30, 0.1), 0 0 22px rgba(0, 126, 158, 0.05);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   overflow: hidden;
@@ -334,7 +340,7 @@ input {
 
 .add-card:focus-within {
   border-color: var(--accent);
-  box-shadow: inset 0 0 24px rgba(0, 229, 255, 0.08), 0 0 24px rgba(0, 229, 255, 0.22);
+  box-shadow: inset 0 0 24px rgba(0, 126, 158, 0.06), 0 0 24px rgba(0, 126, 158, 0.18);
 }
 
 .prompt-mark {
@@ -446,7 +452,7 @@ input {
   padding: 10px 14px;
   border: 1px solid var(--accent-soft);
   border-radius: 16px;
-  background: rgba(0, 229, 255, 0.05);
+  background: rgba(0, 126, 158, 0.06);
   animation: rise 0.25s ease both;
 }
 
@@ -497,7 +503,7 @@ body.editing .select-box {
   border: 1px solid var(--accent-soft);
   border-radius: 10px;
   outline: none;
-  background: rgba(5, 10, 20, 0.7);
+  background: rgba(255, 255, 255, 0.9);
   color: var(--label);
   font-size: 14px;
 }

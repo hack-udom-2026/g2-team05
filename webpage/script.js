@@ -213,26 +213,27 @@ setInterval(() => {
   emitSparks(pointerX, pointerY, 1);
 }, 40);
 
-const ghosts = document.querySelector("#ghosts");
-const ghostColors = ["#e8fbff", "#ffd6f5", "#d9d4ff", "#ffe9c7", "#c9ffe8"];
-const ghostSvg = `<svg viewBox="0 0 64 80">
-  <path class="ghost-body" d="M32 4C17 4 6 16 6 32L6 74C6 78 10 79 13 76L19 70C21 68 24 68 26 70L30 75C32 77 35 77 37 75L41 70C43 68 46 68 48 70L54 76C57 79 60 78 60 74L60 32C60 16 49 4 32 4Z"/>
-  <circle class="ghost-eye" cx="23" cy="32" r="4"/>
-  <circle class="ghost-eye" cx="41" cy="32" r="4"/>
-  <path class="ghost-mouth" d="M27 45q5 5 10 0"/>
+const ultrons = document.querySelector("#ultrons");
+const ultronColors = ["#c8d6e5", "#9fb3c8", "#ff6b7a", "#d7e3ee", "#ff9466"];
+const ultronSvg = `<svg viewBox="0 0 64 80">
+  <path class="ultron-horn" d="M18 16L10 4l14 8M46 16l8-12-14 8"/>
+  <path class="ultron-head" d="M32 8l16 6 6 18-4 28-18 14-18-14-4-28 6-18z"/>
+  <path class="ultron-crest" d="M32 8v18M16 30l16-4 16 4"/>
+  <path class="ultron-eye" d="M17 35l12 2-2 6-9-2zM47 35l-12 2 2 6 9-2z"/>
+  <path class="ultron-mouth" d="M24 54l8 4 8-4"/>
 </svg>`;
 
 for (let i = 0; i < 24; i++) {
-  const ghost = document.createElement("div");
-  ghost.className = "ghost";
-  ghost.style.left = `${Math.random() * 100}%`;
-  ghost.style.top = `${Math.random() * 100}%`;
-  ghost.style.setProperty("--size", `${28 + Math.random() * 44}px`);
-  ghost.style.setProperty("--color", ghostColors[i % ghostColors.length]);
-  ghost.style.setProperty("--opacity", `${0.55 + Math.random() * 0.35}`);
-  ghost.style.setProperty("--drift", `${Math.round(Math.random() * 60 - 30)}px`);
-  ghost.style.setProperty("--duration", `${3.5 + Math.random() * 4}s`);
-  ghost.style.animationDelay = `${-Math.random() * 6}s`;
-  ghost.innerHTML = ghostSvg;
-  ghosts.appendChild(ghost);
+  const ultron = document.createElement("div");
+  ultron.className = "ultron";
+  ultron.style.left = `${Math.random() * 100}%`;
+  ultron.style.top = `${Math.random() * 100}%`;
+  ultron.style.setProperty("--size", `${28 + Math.random() * 44}px`);
+  ultron.style.setProperty("--color", ultronColors[i % ultronColors.length]);
+  ultron.style.setProperty("--opacity", `${0.55 + Math.random() * 0.35}`);
+  ultron.style.setProperty("--drift", `${Math.round(Math.random() * 60 - 30)}px`);
+  ultron.style.setProperty("--duration", `${3.5 + Math.random() * 4}s`);
+  ultron.style.animationDelay = `${-Math.random() * 6}s`;
+  ultron.innerHTML = ultronSvg;
+  ultrons.appendChild(ultron);
 }
